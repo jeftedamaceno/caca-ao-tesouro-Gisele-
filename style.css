@@ -1,0 +1,151 @@
+:root {
+  --cor-fundo: #fff5f8;
+  --cor-primaria: #e91e63;
+  --cor-secundaria: #ff80ab;
+  --cor-texto: #333;
+  --cor-card: #ffffff;
+  --cor-bloqueado: #f0e4e8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.topo {
+  text-align: center;
+  max-width: 700px;
+  margin-bottom: 30px;
+}
+
+.topo h1 {
+  color: var(--cor-primaria);
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.topo p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.barra-progresso {
+  width: 100%;
+  height: 12px;
+  background-color: #e0c8d0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progresso-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
+  transition: width 0.6s ease;
+}
+
+/* Grade de 8 blocos responsiva */
+.container-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  width: 100%;
+  max-width: 1050px;
+}
+
+.bloco {
+  background-color: var(--cor-card);
+  border-radius: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(233, 30, 99, 0.08);
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+}
+
+.bloco .icone {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.bloco h2 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+  color: var(--cor-primaria);
+}
+
+.bloco .conteudo {
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* Estado: Bloqueado */
+.bloco.bloqueado {
+  background-color: var(--cor-bloqueado);
+  opacity: 0.65;
+  filter: grayscale(0.4);
+}
+
+.bloco.bloqueado h2 {
+  color: #888;
+}
+
+/* Estado: Ativo (pista atual que acabou de ser lida) */
+.bloco.ativo {
+  border-color: var(--cor-primaria);
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(233, 30, 99, 0.25);
+  animation: pulsar 1.5s ease-in-out 2;
+}
+
+/* Estado: Concluído (pistas anteriores ficam discretas/escondidas) */
+.bloco.concluido {
+  opacity: 0.5;
+  background-color: #f9f9f9;
+}
+
+/* Se você quiser que a dica anterior DESAPAREÇA totalmente da tela, 
+   basta descomentar a linha abaixo: */
+/* .bloco.concluido { display: none; } */
+
+.bloco.final.ativo {
+  background: linear-gradient(135deg, #fff0f5, #ffe0b2);
+  border-color: #ff9800;
+}
+
+@keyframes pulsar {
+  0%, 100% { transform: scale(1.03); }
+  50% { transform: scale(1.06); }
+}
+
+.rodape {
+  margin-top: 40px;
+}
+
+.btn-discreto {
+  background: transparent;
+  border: 1px solid #ccc;
+  color: #777;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-discreto:hover {
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
