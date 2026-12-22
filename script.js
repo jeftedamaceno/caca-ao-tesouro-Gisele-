@@ -11,40 +11,39 @@ const PISTAS = {
     titulo: "A Primeira Pista",
     icone: "📜",
     carta: "imagens/pista1.jpeg",
-    foto: "imagens/image2.jpeg"
+    foto: "imagens/image1.jpeg"
   },
   2: {
     titulo: "A Segunda Pista",
     icone: "🌸",
     carta: "imagens/pista2.jpeg",
-    foto: "imagens/image3.jpeg"
+    foto: "imagens/image2.jpeg"
   },
   3: {
     titulo: "A Terceira Pista",
     icone: "❄️",
     carta: "imagens/pista3.jpeg",
-    foto: "imagens/image6.jpg"
+    foto: "imagens/image3.jpeg"
   },
   4: {
     titulo: "A Quarta Pista",
     icone: "🌊",
     carta: "imagens/pista4.jpeg",
-    foto: "imagens/image7.jpeg"
+    foto: "imagens/image4.jpeg"
   },
   5: {
     titulo: "A Quinta Pista",
     icone: "🗝️",
     carta: "imagens/pista5.jpeg",
-    foto: "imagens/image4.jpeg"
+    foto: "imagens/image5.jpeg"
   },
   6: {
     titulo: "🎉 O Destino Final!",
     icone: "🎁",
     carta: "imagens/pista6.jpeg",
-    foto: "imagens/image1.jpeg"
+    foto: "imagens/image6.jpg"
   }
 };
-
 // Lê o parâmetro ?pista=X da URL
 const params = new URLSearchParams(window.location.search);
 const pistaDaUrl = parseInt(params.get('pista'), 10);
