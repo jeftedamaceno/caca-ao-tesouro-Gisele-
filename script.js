@@ -159,15 +159,14 @@ function atualizarTela() {
       }
 
       bloco.appendChild(galeria);
-    } else {
-      bloco.classList.add('bloqueado');
-      iconeEl.textContent = "🔒";
-      tituloEl.textContent = i === TOTAL_PISTAS ? "O Destino Final!" : `Pista ${i}`;
-      conteudoEl.textContent = `Escaneie o QR Code #${i} no momento certo para revelar!`;
-    }
-  }
+    }else {
+  bloco.classList.add('bloqueado');
+  iconeEl.textContent = "🔒";
+  tituloEl.textContent = i === TOTAL_PISTAS ? "O Destino Final!" : `Pista ${i}`;
+  conteudoEl.textContent = i === 1
+    ? "Escaneie QRcode com a Deyviane para iniciar o jogo!"
+    : `Escaneie o QR Code #${i} no momento certo para revelar!`;
 }
-
 // Botão para reiniciar o jogo
 document.getElementById('btn-reset').addEventListener('click', () => {
   if (confirm("Tem certeza que deseja reiniciar o progresso da caça ao tesouro?")) {
