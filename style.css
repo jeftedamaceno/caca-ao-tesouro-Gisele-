@@ -44,9 +44,9 @@ body::before {
 .topo {
   text-align: center;
   width: 100%;
-  max-width: 780px;
+  max-width: 900px;
   margin-bottom: 30px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   padding: 18px 24px;
   border-radius: 16px;
   box-shadow: 0 4px 14px rgba(75, 0, 130, 0.14);
@@ -79,13 +79,46 @@ body::before {
   transition: width 0.6s ease;
 }
 
-/* Grade de 6 blocos responsiva */
+/* Estilo da barra de links de teste (quando descomentada no HTML) */
+.nav-teste {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.nav-teste a {
+  text-decoration: none;
+  background: #f3e5f5;
+  color: var(--cor-primaria);
+  border: 1px solid #b39ddb;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nav-teste a:hover {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+/* GRADE FIXA: 3 COLUNAS x 2 LINHAS */
 .container-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   width: 100%;
-  max-width: 1050px;
+  max-width: 900px;
+}
+
+/* No celular (telas menores que 680px), vira 1 ou 2 colunas para ficar legível */
+@media (max-width: 680px) {
+  .container-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
 }
 
 .bloco {
@@ -110,20 +143,25 @@ body::before {
 }
 
 .bloco .conteudo {
-  font-size: 0.96rem;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 
-/* Contêiner das imagens dentro da pista ativa */
+/* Quando a pista está ativa, esconde o texto para exibir apenas as 2 imagens */
+.bloco.ativo .conteudo {
+  display: none;
+}
+
+/* Contêiner das 2 imagens dentro da pista ativa */
 .galeria-pista {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 16px;
+  gap: 16px;
+  margin-top: 14px;
   align-items: center;
 }
 
-/* IMAGENS INTEIRAS, SEM CORTES */
+/* Imagens inteiras, sem cortes */
 .foto-pista {
   width: 100%;
   height: auto;
@@ -145,7 +183,7 @@ body::before {
   color: #6a5a75;
 }
 
-/* Estado: Ativo — ocupa a linha inteira para ler a carta e ver a foto em tamanho grande */
+/* Estado: Ativo — ocupa as 3 colunas para mostrar as 2 imagens em tamanho grande */
 .bloco.ativo {
   grid-column: 1 / -1;
   max-width: 680px;
@@ -161,10 +199,6 @@ body::before {
   opacity: 0.6;
   background-color: rgba(249, 249, 249, 0.88);
 }
-
-/* Se quiser que as pistas concluídas SUMAM totalmente da tela,
-   basta descomentar a linha abaixo: */
-/* .bloco.concluido { display: none; } */
 
 .bloco.final.ativo {
   background: linear-gradient(135deg, #ffffff, #f3e5f5);
