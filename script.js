@@ -1,52 +1,48 @@
-// Edite os textos e confira se os nomes das imagens batem com a pasta 'imagens/'
+const TOTAL_PISTAS = 6;
+
+// Cada pista exibe a carta (pista1.jpeg a pista6.jpeg) e uma foto inteira da Gizely
 const PISTAS = {
   1: {
-    titulo: "Pista 1: O Começo",
-    icone: "🌸",
-    texto: "Um lugar cheio de charme e boas lembranças em Icaraizinho!",
-    imagem: "imagens/image2.jpeg"
+    titulo: "A Primeira Pista",
+    icone: "📜",
+    texto: "Leia a carta com atenção e dê o primeiro passo.",
+    carta: "imagens/pista1.jpeg",
+    foto: "imagens/image2.jpeg"
   },
   2: {
-    titulo: "Pista 2: Doce Sorriso",
-    icone: "🌳",
-    texto: "Procure onde a sombra é boa e o dia fica mais leve.",
-    imagem: "imagens/image3.jpeg"
+    titulo: "A Segunda Pista",
+    icone: "🌸",
+    texto: "Siga o sorriso. O segundo passo começa agora.",
+    carta: "imagens/pista2.jpeg",
+    foto: "imagens/image3.jpeg"
   },
   3: {
-    titulo: "Pista 3: Entre as Árvores",
-    icone: "🍃",
-    texto: "A próxima dica está bem perto da natureza.",
-    imagem: "imagens/image6.jpg"
+    titulo: "A Terceira Pista",
+    icone: "❄️",
+    texto: "Siga o rastro do gelo. O mistério está bem guardado.",
+    carta: "imagens/pista3.jpeg",
+    foto: "imagens/image6.jpg"
   },
   4: {
-    titulo: "Pista 4: Boas Águas",
+    titulo: "A Quarta Pista",
     icone: "🌊",
-    texto: "Um momento refrescante! Vá até o lugar que lembra esse passeio.",
-    imagem: "imagens/image7.jpeg"
+    texto: "Leve a guardiã com você. A maré indica o caminho.",
+    carta: "imagens/pista4.jpeg",
+    foto: "imagens/image7.jpeg"
   },
   5: {
-    titulo: "Pista 5: Raízes",
-    icone: "✨",
-    texto: "Quase lá! Continue seguindo o caminho das pistas.",
-    imagem: "imagens/image5.jpeg"
+    titulo: "A Quinta Pista",
+    icone: "🗝️",
+    texto: "Apenas siga a guardiã. O destino revelará o sabor.",
+    carta: "imagens/pista5.jpeg",
+    foto: "imagens/image4.jpeg"
   },
   6: {
-    titulo: "Pista 6: Noite Especial",
-    icone: "🌙",
-    texto: "Um lugar tranquilo para sentar e aproveitar a noite.",
-    imagem: "imagens/image4.jpeg"
-  },
-  7: {
-    titulo: "Pista 7: Quase no Tesouro!",
-    icone: "⭐",
-    texto: "A última parada antes da grande surpresa!",
-    imagem: "imagens/image1.jpeg"
-  },
-  8: {
-    titulo: "🎉 Parabéns! Você Achou!",
+    titulo: "🎉 O Destino Final!",
     icone: "🎁",
-    texto: "Você completou toda a caça ao tesouro! Feliz aniversário, Gisele!",
-    imagem: "imagens/image8.jpeg"
+    texto: "A mesa está posta. A celebração finalmente começou! Feliz aniversário, Gizely!",
+    carta: "imagens/pista6.jpeg",
+    foto: "imagens/image1.jpeg"
   }
 };
 
@@ -54,17 +50,15 @@ const PISTAS = {
 const params = new URLSearchParams(window.location.search);
 const pistaDaUrl = parseInt(params.get('pista'), 10);
 
-// Recupera o progresso salvo no celular (qual a última pista já desbloqueada)
+// Recupera o progresso salvo no celular
 let progressoAtual = parseInt(localStorage.getItem('progressoAniversario'), 10) || 0;
 
 // Verifica se a pista da URL é válida e segue a ordem correta
-if (pistaDaUrl >= 1 && pistaDaUrl <= 8) {
+if (pistaDaUrl >= 1 && pistaDaUrl <= TOTAL_PISTAS) {
   if (pistaDaUrl === progressoAtual + 1) {
-    // Seguiu a ordem certa: avança!
     progressoAtual = pistaDaUrl;
     localStorage.setItem('progressoAniversario', progressoAtual);
   } else if (pistaDaUrl > progressoAtual + 1) {
-    // Pulou uma pista: avisa para voltar e seguir a ordem
     alert(`Opa! Você encontrou a Pista ${pistaDaUrl}, mas ainda falta encontrar a Pista ${progressoAtual + 1} primeiro! 😉`);
   }
 }
@@ -74,66 +68,77 @@ function atualizarTela() {
   const barraFill = document.getElementById('progresso-fill');
 
   // Atualiza barra e texto de progresso
-  const porcentagem = (progressoAtual / 8) * 100;
+  const porcentagem = (progressoAtual / TOTAL_PISTAS) * 100;
   barraFill.style.width = `${porcentagem}%`;
 
   if (progressoAtual === 0) {
     statusTexto.textContent = "Escaneie o QR Code #1 para começar a aventura!";
-  } else if (progressoAtual < 8) {
-    statusTexto.textContent = `Você está na pista ${progressoAtual} de 8. Continue procurando!`;
+  } else if (progressoAtual < TOTAL_PISTAS) {
+    statusTexto.textContent = `Você está na pista ${progressoAtual} de ${TOTAL_PISTAS}. Continue seguindo os sinais!`;
   } else {
-    statusTexto.textContent = "Você completou todas as 8 pistas! Feliz aniversário, Gisele! 🥳";
+    statusTexto.textContent = "Você completou todas as 6 pistas! Feliz aniversário, Gizely! 🥳";
   }
 
-  // Atualiza cada um dos 8 blocos
-  for (let i = 1; i <= 8; i++) {
+  // Atualiza os 6 blocos
+  for (let i = 1; i <= TOTAL_PISTAS; i++) {
     const bloco = document.getElementById(`bloco-${i}`);
     const iconeEl = bloco.querySelector('.icone');
     const tituloEl = bloco.querySelector('h2');
     const conteudoEl = bloco.querySelector('.conteudo');
 
-    // Remove classes e foto antiga se já existir no card
+    // Limpa classes e galeria anterior
     bloco.classList.remove('bloqueado', 'ativo', 'concluido');
-    const fotoAntiga = bloco.querySelector('.foto-pista');
-    if (fotoAntiga) fotoAntiga.remove();
+    const galeriaAntiga = bloco.querySelector('.galeria-pista');
+    if (galeriaAntiga) galeriaAntiga.remove();
 
     if (i < progressoAtual) {
-      // Pistas anteriores: marcadas como concluídas (dica ocultada)
       bloco.classList.add('concluido');
       iconeEl.textContent = "✅";
       tituloEl.textContent = `Pista ${i} Concluída`;
       conteudoEl.textContent = "Você já passou por aqui!";
     } else if (i === progressoAtual) {
-      // Pista atual: revelada em destaque com a foto
       bloco.classList.add('ativo');
       iconeEl.textContent = PISTAS[i].icone;
       tituloEl.textContent = PISTAS[i].titulo;
       conteudoEl.textContent = PISTAS[i].texto;
 
-      if (PISTAS[i].imagem) {
-        const img = document.createElement('img');
-        img.src = PISTAS[i].imagem;
-        img.alt = PISTAS[i].titulo;
-        img.className = 'foto-pista';
-        bloco.appendChild(img);
+      const galeria = document.createElement('div');
+      galeria.className = 'galeria-pista';
+
+      // Adiciona a carta (pistaX.jpeg)
+      if (PISTAS[i].carta) {
+        const imgCarta = document.createElement('img');
+        imgCarta.src = PISTAS[i].carta;
+        imgCarta.alt = `Carta da ${PISTAS[i].titulo}`;
+        imgCarta.className = 'foto-pista';
+        galeria.appendChild(imgCarta);
       }
+
+      // Adiciona a foto da Gizely inteira, sem cortes
+      if (PISTAS[i].foto) {
+        const imgFoto = document.createElement('img');
+        imgFoto.src = PISTAS[i].foto;
+        imgFoto.alt = `Foto da ${PISTAS[i].titulo}`;
+        imgFoto.className = 'foto-pista';
+        galeria.appendChild(imgFoto);
+      }
+
+      bloco.appendChild(galeria);
     } else {
-      // Pistas futuras: bloqueadas
       bloco.classList.add('bloqueado');
       iconeEl.textContent = "🔒";
-      tituloEl.textContent = i === 8 ? "O Grande Tesouro!" : `Pista ${i}`;
+      tituloEl.textContent = i === TOTAL_PISTAS ? "O Destino Final!" : `Pista ${i}`;
       conteudoEl.textContent = `Escaneie o QR Code #${i} no momento certo para revelar!`;
     }
   }
 }
 
-// Botão para reiniciar o jogo (ótimo para você testar antes da festa)
+// Botão para reiniciar o jogo
 document.getElementById('btn-reset').addEventListener('click', () => {
   if (confirm("Tem certeza que deseja reiniciar o progresso da caça ao tesouro?")) {
     localStorage.removeItem('progressoAniversario');
-    window.location.href = window.location.pathname; // Limpa a URL e recarrega
+    window.location.href = window.location.pathname;
   }
 });
 
-// Executa ao carregar a página
 atualizarTela();

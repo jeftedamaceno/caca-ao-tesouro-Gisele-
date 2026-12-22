@@ -1,10 +1,10 @@
 :root {
-    --cor-fundo: #c9a0dc;
-    --cor-primaria: #4b0082;
-    --cor-secundaria: #ff80ab;
-    --cor-texto: #333;
-    --cor-card: rgba(255, 255, 255, 0.94);
-    --cor-bloqueado: rgba(240, 228, 232, 0.85);
+  --cor-fundo: #c9a0dc;
+  --cor-primaria: #4b0082;
+  --cor-secundaria: #ff80ab;
+  --cor-texto: #333;
+  --cor-card: rgba(255, 255, 255, 0.94);
+  --cor-bloqueado: rgba(240, 228, 232, 0.85);
 }
 
 * {
@@ -43,30 +43,31 @@ body::before {
 
 .topo {
   text-align: center;
-  max-width: 700px;
+  width: 100%;
+  max-width: 780px;
   margin-bottom: 30px;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.88);
   padding: 18px 24px;
   border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(233, 30, 99, 0.08);
+  box-shadow: 0 4px 14px rgba(75, 0, 130, 0.14);
 }
 
 .topo h1 {
   color: var(--cor-primaria);
-  font-size: 2rem;
+  font-size: 1.9rem;
   margin-bottom: 8px;
 }
 
 .topo p {
   font-size: 1rem;
-  color: #555;
+  color: #444;
   margin-bottom: 15px;
 }
 
 .barra-progresso {
   width: 100%;
   height: 12px;
-  background-color: #e0c8d0;
+  background-color: #e6d5ef;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -78,11 +79,11 @@ body::before {
   transition: width 0.6s ease;
 }
 
-/* Grade de 8 blocos responsiva */
+/* Grade de 6 blocos responsiva */
 .container-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
   width: 100%;
   max-width: 1050px;
 }
@@ -90,77 +91,95 @@ body::before {
 .bloco {
   background-color: var(--cor-card);
   border-radius: 16px;
-  padding: 24px 20px;
+  padding: 22px 18px;
   text-align: center;
-  box-shadow: 0 6px 15px rgba(233, 30, 99, 0.08);
+  box-shadow: 0 6px 15px rgba(75, 0, 130, 0.12);
   transition: all 0.4s ease;
   border: 2px solid transparent;
 }
 
 .bloco .icone {
-  font-size: 2.2rem;
-  margin-bottom: 10px;
+  font-size: 2rem;
+  margin-bottom: 8px;
 }
 
 .bloco h2 {
   font-size: 1.25rem;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--cor-primaria);
 }
 
 .bloco .conteudo {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.5;
 }
 
-/* Estilo das fotos dentro das pistas desbloqueadas */
+/* Contêiner das imagens dentro da pista ativa */
+.galeria-pista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+/* IMAGENS INTEIRAS, SEM CORTES */
 .foto-pista {
   width: 100%;
-  max-height: 260px;
-  object-fit: cover;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
   border-radius: 12px;
-  margin-top: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
   display: block;
 }
 
 /* Estado: Bloqueado */
 .bloco.bloqueado {
   background-color: var(--cor-bloqueado);
-  opacity: 0.72;
-  filter: grayscale(0.35);
+  opacity: 0.78;
+  filter: grayscale(0.25);
 }
 
 .bloco.bloqueado h2 {
-  color: #777;
+  color: #6a5a75;
 }
 
-/* Estado: Ativo (pista atual que acabou de ser lida) */
+/* Estado: Ativo — ocupa a linha inteira para ler a carta e ver a foto em tamanho grande */
 .bloco.ativo {
+  grid-column: 1 / -1;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
   border-color: var(--cor-primaria);
-  transform: scale(1.03);
-  box-shadow: 0 10px 25px rgba(233, 30, 99, 0.25);
-  animation: pulsar 1.5s ease-in-out 2;
+  box-shadow: 0 10px 28px rgba(75, 0, 130, 0.25);
+  animation: aparecer 0.5s ease;
 }
 
-/* Estado: Concluído (pistas anteriores ficam discretas/escondidas) */
+/* Estado: Concluído */
 .bloco.concluido {
-  opacity: 0.55;
-  background-color: rgba(249, 249, 249, 0.85);
+  opacity: 0.6;
+  background-color: rgba(249, 249, 249, 0.88);
 }
 
-/* Se quiser que a dica anterior DESAPAREÇA totalmente da tela,
-   basta remover os sinais de comentário abaixo: */
+/* Se quiser que as pistas concluídas SUMAM totalmente da tela,
+   basta descomentar a linha abaixo: */
 /* .bloco.concluido { display: none; } */
 
 .bloco.final.ativo {
-  background: linear-gradient(135deg, #fff0f5, #ffe0b2);
-  border-color: #ff9800;
+  background: linear-gradient(135deg, #ffffff, #f3e5f5);
+  border-color: #4b0082;
 }
 
-@keyframes pulsar {
-  0%, 100% { transform: scale(1.03); }
-  50% { transform: scale(1.06); }
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .rodape {
@@ -168,9 +187,9 @@ body::before {
 }
 
 .btn-discreto {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid #ccc;
-  color: #666;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #9d7db5;
+  color: var(--cor-primaria);
   padding: 8px 16px;
   border-radius: 8px;
   cursor: pointer;
@@ -178,6 +197,6 @@ body::before {
 }
 
 .btn-discreto:hover {
-  border-color: var(--cor-primaria);
-  color: var(--cor-primaria);
+  background: var(--cor-primaria);
+  color: #fff;
 }
