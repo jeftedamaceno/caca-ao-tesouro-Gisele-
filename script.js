@@ -1,5 +1,11 @@
 const TOTAL_PISTAS = 6;
 
+// Fotos de reserva (que não foram usadas nas 6 pistas principais)
+const FOTOS_RESERVA = [
+  "imagens/image5.jpeg",
+  "imagens/image8.jpeg"
+];
+
 const PISTAS = {
   1: {
     titulo: "A Primeira Pista",
@@ -56,6 +62,41 @@ if (pistaDaUrl >= 1 && pistaDaUrl <= TOTAL_PISTAS) {
   }
 }
 
+// Função que cria a imagem com troca automática para reserva se der erro
+function criarImagemComReserva(srcPrincipal, altTexto, listaReservas) {
+  const img = document.createElement('img');
+  img.src = srcPrincipal;
+  img.alt = altTexto;
+  img.className = 'foto-pista';
+
+  let indiceReserva = 0;
+
+  img.onerror = () => {
+    // Tenta a extensão alternativa (.jpeg <-> .jpg) antes de usar a reserva
+    if (img.dataset.tentouExtensao !== 'sim') {
+      img.dataset.tentouExtensao = 'sim';
+      if (srcPrincipal.endsWith('.jpg')) {
+        img.src = srcPrincipal.replace(/\.jpg$/, '.jpeg');
+        return;
+      } else if (srcPrincipal.endsWith('.jpeg')) {
+        img.src = srcPrincipal.replace(/\.jpeg$/, '.jpg');
+        return;
+      }
+    }
+
+    // Se ainda falhar, troca automaticamente para uma foto de reserva não usada
+    if (indiceReserva < listaReservas.length) {
+      img.src = listaReservas[indiceReserva];
+      indiceReserva++;
+    } else {
+      // Para não entrar em loop se todas falharem
+      img.onerror = null;
+    }
+  };
+
+  return img;
+}
+
 function atualizarTela() {
   const statusTexto = document.getElementById('status-progresso');
   const barraFill = document.getElementById('progresso-fill');
@@ -100,19 +141,21 @@ function atualizarTela() {
 
       // Adiciona a carta (pistaX.jpeg)
       if (PISTAS[i].carta) {
-        const imgCarta = document.createElement('img');
-        imgCarta.src = PISTAS[i].carta;
-        imgCarta.alt = `Carta da ${PISTAS[i].titulo}`;
-        imgCarta.className = 'foto-pista';
+        const imgCarta = criarImagemComReserva(
+          PISTAS[i].carta,
+          `Carta da ${PISTAS[i].titulo}`,
+          []
+        );
         galeria.appendChild(imgCarta);
       }
 
-      // Adiciona a foto da Gizely inteira, sem cortes
+      // Adiciona a foto da Gizely (com troca automática se falhar)
       if (PISTAS[i].foto) {
-        const imgFoto = document.createElement('img');
-        imgFoto.src = PISTAS[i].foto;
-        imgFoto.alt = `Foto da ${PISTAS[i].titulo}`;
-        imgFoto.className = 'foto-pista';
+        const imgFoto = criarImagemComReserva(
+          PISTAS[i].foto,
+          `Foto da ${PISTAS[i].titulo}`,
+          FOTOS_RESERVA
+        );
         galeria.appendChild(imgFoto);
       }
 
