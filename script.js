@@ -1,44 +1,52 @@
-// Edite aqui as 8 dicas da caça ao tesouro
+// Edite os textos e confira se os nomes das imagens batem com a pasta 'imagens/'
 const PISTAS = {
   1: {
     titulo: "Pista 1: O Começo",
-    icone: "☕",
-    texto: "É onde o dia sempre começa com um cheirinho bom. Procure perto de onde fazemos o café!"
+    icone: "🌸",
+    texto: "Um lugar cheio de charme e boas lembranças em Icaraizinho!",
+    imagem: "imagens/image2.jpeg"
   },
   2: {
-    titulo: "Pista 2: Memórias",
-    icone: "📸",
-    texto: "Um lugar que guarda rostos felizes e momentos antigos. Olhe atrás do porta-retrato da sala."
+    titulo: "Pista 2: Doce Sorriso",
+    icone: "🌳",
+    texto: "Procure onde a sombra é boa e o dia fica mais leve.",
+    imagem: "imagens/image3.jpeg"
   },
   3: {
-    titulo: "Pista 3: Frescor",
-    icone: "❄️",
-    texto: "Eu guardo as coisas mais gostosas e geladas da festa. Abra a porta com cuidado!"
+    titulo: "Pista 3: Entre as Árvores",
+    icone: "🍃",
+    texto: "A próxima dica está bem perto da natureza.",
+    imagem: "imagens/image6.jpg"
   },
   4: {
-    titulo: "Pista 4: Descanso",
-    icone: "🛋️",
-    texto: "Perfeito para assistir a um filme e relaxar. Procure debaixo da almofada mais macia."
+    titulo: "Pista 4: Boas Águas",
+    icone: "🌊",
+    texto: "Um momento refrescante! Vá até o lugar que lembra esse passeio.",
+    imagem: "imagens/image7.jpeg"
   },
   5: {
-    titulo: "Pista 5: Reflexo",
-    icone: "🪞",
-    texto: "Sempre mostra a aniversariante mais linda! O próximo código está colado por perto."
+    titulo: "Pista 5: Raízes",
+    icone: "✨",
+    texto: "Quase lá! Continue seguindo o caminho das pistas.",
+    imagem: "imagens/image5.jpeg"
   },
   6: {
-    titulo: "Pista 6: Ar Livre",
-    icone: "🌿",
-    texto: "Onde o vento bate e as plantas crescem. Vá até o vaso maior da varanda ou quintal."
+    titulo: "Pista 6: Noite Especial",
+    icone: "🌙",
+    texto: "Um lugar tranquilo para sentar e aproveitar a noite.",
+    imagem: "imagens/image4.jpeg"
   },
   7: {
-    titulo: "Pista 7: Quase Lá!",
-    icone: "📚",
-    texto: "Um lugar cheio de histórias. Procure na estante ao lado dos seus livros favoritos."
+    titulo: "Pista 7: Quase no Tesouro!",
+    icone: "⭐",
+    texto: "A última parada antes da grande surpresa!",
+    imagem: "imagens/image1.jpeg"
   },
   8: {
     titulo: "🎉 Parabéns! Você Achou!",
     icone: "🎁",
-    texto: "Você completou toda a caça ao tesouro! Olhe dentro da caixa embrulhada no lugar onde todos estão esperando para cantar parabéns!"
+    texto: "Você completou toda a caça ao tesouro! Feliz aniversário, Gisele!",
+    imagem: "imagens/image8.jpeg"
   }
 };
 
@@ -74,7 +82,7 @@ function atualizarTela() {
   } else if (progressoAtual < 8) {
     statusTexto.textContent = `Você está na pista ${progressoAtual} de 8. Continue procurando!`;
   } else {
-    statusTexto.textContent = "Você completou todas as 8 pistas! Feliz aniversário! 🥳";
+    statusTexto.textContent = "Você completou todas as 8 pistas! Feliz aniversário, Gisele! 🥳";
   }
 
   // Atualiza cada um dos 8 blocos
@@ -84,7 +92,10 @@ function atualizarTela() {
     const tituloEl = bloco.querySelector('h2');
     const conteudoEl = bloco.querySelector('.conteudo');
 
+    // Remove classes e foto antiga se já existir no card
     bloco.classList.remove('bloqueado', 'ativo', 'concluido');
+    const fotoAntiga = bloco.querySelector('.foto-pista');
+    if (fotoAntiga) fotoAntiga.remove();
 
     if (i < progressoAtual) {
       // Pistas anteriores: marcadas como concluídas (dica ocultada)
@@ -93,11 +104,19 @@ function atualizarTela() {
       tituloEl.textContent = `Pista ${i} Concluída`;
       conteudoEl.textContent = "Você já passou por aqui!";
     } else if (i === progressoAtual) {
-      // Pista atual: revelada em destaque
+      // Pista atual: revelada em destaque com a foto
       bloco.classList.add('ativo');
       iconeEl.textContent = PISTAS[i].icone;
       tituloEl.textContent = PISTAS[i].titulo;
       conteudoEl.textContent = PISTAS[i].texto;
+
+      if (PISTAS[i].imagem) {
+        const img = document.createElement('img');
+        img.src = PISTAS[i].imagem;
+        img.alt = PISTAS[i].titulo;
+        img.className = 'foto-pista';
+        bloco.appendChild(img);
+      }
     } else {
       // Pistas futuras: bloqueadas
       bloco.classList.add('bloqueado');
