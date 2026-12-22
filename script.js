@@ -1,46 +1,120 @@
 const TOTAL_PISTAS = 6;
 
-// Cada pista exibe a carta (pista1.jpeg a pista6.jpeg) e uma foto inteira da Gizely
 const PISTAS = {
   1: {
     titulo: "A Primeira Pista",
     icone: "📜",
-    texto: "Leia a carta com atenção e dê o primeiro passo.",
+    texto: `Prezada Senhorita Gizely Paulino,
+
+É com imensa satisfação que celebramos a chegada de mais um ano em sua memorável jornada de vida. No entanto, o dia de hoje não guarda apenas celebrações triviais, mas sim um enigma à sua altura.
+
+Para encontrar o que lhe aguarda nesta data especial, sua astúcia será posta à prova. Você deverá decifrar e seguir rigorosamente os passos e pistas que se desdobrarão diante de si. Somente a sua intuição a conduzirá ao seu verdadeiro presente de aniversário.
+
+A PRIMEIRA PISTA:
+Procure a forma que você conseguiu para levar todos que você ama, com você.
+
+Abra a porta e dê o primeiro passo.
+— O Guardião dos Segredos`,
     carta: "imagens/pista1.jpeg",
     foto: "imagens/image2.jpeg"
   },
   2: {
     titulo: "A Segunda Pista",
     icone: "🌸",
-    texto: "Siga o sorriso. O segundo passo começa agora.",
+    texto: `Prezada Senhorita Gizely Paulino,
+
+Agora que você já se acomodou no seu confortável banco, olhe o retrovisor. Olhe para trás e veja o que passou, o que você venceu. Você chegou aqui, é uma grande mulher, tem sua profissão, tem sua turma de pequeninos.
+
+Deixe o passado nas recordações.
+Foque em você, foque na pessoa que Deus planejou pra você.
+
+A SEGUNDA PISTA:
+O seu segundo destino reside onde o calor do acolhimento se faz morada. Dirija-se à casa daquela amiga cujo sorriso ilumina qualquer ambiente e cuja maior virtude é cuidar, com zelo e carinho incansáveis, de cada alma que cruza sua porta. Ela guarda o próximo segredo.
+
+Siga o sorriso. O segundo passo começa agora.
+— O Guardião dos Segredos`,
     carta: "imagens/pista2.jpeg",
     foto: "imagens/image3.jpeg"
   },
   3: {
     titulo: "A Terceira Pista",
     icone: "❄️",
-    texto: "Siga o rastro do gelo. O mistério está bem guardado.",
+    texto: `Prezada Senhorita Gizely Paulino,
+
+Se você chegou até aqui, significa que desvendou o primeiro mistério e provou que seu coração e intuição estão atentos aos sinais. Mas a jornada apenas começou, e a celebração exige o elemento mais sagrado de qualquer aniversário.
+
+A TERCEIRA PISTA:
+Nenhuma festa de aniversário está completa sem aquilo que adoce o dia e traga velas a serem sopradas. Para encontrar o seu próximo tesouro, você deverá buscar o local mais frio da casa, onde o gelo guarda o que foi preparado com carinho.
+
+DECIFRE O ENIGMA:
+"Sou o reino do frio no coração da cozinha,
+Guardo em meu ventre o doce que a noite adivinha.
+Portas fechadas mantêm meu inverno constante,
+Onde o bolo descansa, gelado e marcante.
+Abra meu portal e desvende o sabor."
+
+Siga o rastro do gelo. O bolo aguarda por você.
+— O Guardião dos Segredos`,
     carta: "imagens/pista3.jpeg",
     foto: "imagens/image6.jpg"
   },
   4: {
     titulo: "A Quarta Pista",
     icone: "🌊",
-    texto: "Leve a guardiã com você. A maré indica o caminho.",
+    texto: `Prezada Senhorita Gizely Paulino,
+
+Achou mesmo que seria tão fácil? O frio guardava apenas a ilusão... o bolo ainda não está aqui, pois as maiores surpresas exigem uma verdadeira jornada!
+
+A QUARTA PISTA:
+Para continuar, você não poderá seguir sozinha. Sua missão agora é convocar a guardiã da casa onde você se encontra — aquela que cuida deste lar e que deverá acompanhá-la nesta próxima etapa. Juntas, vocês devem entrar em movimento.
+
+O seu destino agora é onde o vento traz o cheiro do mar e a tradição se encontra com as redes. Dirija-se até a entrada da vila de pescadores da cidade. É lá, onde os barcos descansam e a jornada dos homens do mar se inicia, que você encontrará a próxima pista e estará mais perto do seu verdadeiro presente.
+
+O enigma se move com a maré. Vá até a entrada da vila de pescadores e procure o próximo sinal.
+— O Guardião dos Segredos`,
     carta: "imagens/pista4.jpeg",
     foto: "imagens/image7.jpeg"
   },
   5: {
     titulo: "A Quinta Pista",
     icone: "🗝️",
-    texto: "Apenas siga a guardiã. O destino revelará o sabor.",
+    texto: `Prezada Senhorita Gizely Paulino,
+
+Você alcançou o porto seguro e cumpriu mais um passo de sua jornada. No entanto, o verdadeiro mistério exige entrega, confiança e mistério absoluto.
+
+A QUINTA PISTA:
+O caminho à sua frente não está em mapas, nem em palavras escritas. A partir deste ponto, o seu destino é um segredo guardado a sete chaves.
+
+Sua única missão agora é confiar. A guardiã que está ao seu lado é a portadora do mapa invisível e a única que conhece o rumo. Você não deve perguntar para onde vão, nem tentar adivinhar a direção. Apenas siga os passos dela com fé e curiosidade.
+
+Deixe-se guiar cegamente por ela por entre as ruas, confiando que cada curva e cada passo a aproximam de um lugar onde aromas, sabores e celebrações se encontram para recebê-la.
+
+Não tente antecipar o final. Apenas caminhe ao lado de sua guia e permita que o destino a surpreenda quando as portas se abrirem.
+
+Apenas siga a guardiã. O destino revelará o sabor.
+— O Guardião dos Segredos`,
     carta: "imagens/pista5.jpeg",
     foto: "imagens/image4.jpeg"
   },
   6: {
     titulo: "🎉 O Destino Final!",
     icone: "🎁",
-    texto: "A mesa está posta. A celebração finalmente começou! Feliz aniversário, Gizely!",
+    texto: `Prezada Senhorita Gizely Paulino,
+
+Você confiou, caminhou e chegou ao fim de sua jornada. Cada enigma resolvido e cada passo dado a trouxeram exatamente ao lugar onde deveria estar.
+
+O DESTINO FINAL:
+As pistas terminam aqui, no local onde a celebração ganha vida. Você chegou ao ponto de encontro onde uma boa refeição, sorrisos e abraços sinceros a aguardam.
+
+Mais do que decifrar pistas, o verdadeiro tesouro deste dia é estar rodeada por aqueles que a amam, admiram e celebram a sua vida com todo o coração.
+
+Sentem-se à mesa, desfrutem dos melhores sabores, brindem à sua existência e aproveitem cada momento. Seu presente mais valioso não estava escondido — ele está aqui, sentado ao seu lado, na presença de quem mais te quer bem.
+
+Feliz Aniversário, Gizely!
+Que este novo ano seja repleto de amor, mistérios felizes e doces memórias.
+
+A mesa está posta. A celebração finalmente começou!
+— O Guardião dos Segredos`,
     carta: "imagens/pista6.jpeg",
     foto: "imagens/image1.jpeg"
   }
